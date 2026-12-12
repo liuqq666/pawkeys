@@ -2,11 +2,11 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; script-src 'self' 'sha256-KN1yy2IM2uDCpm1fjMFDKEBaQlFi/N4fRPqHrh6hRc4=' 'wasm-unsafe-eval'; connect-src 'self' blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; script-src 'self' 'sha256-6A4NFpqiJ6Pq0ZjKr+HzHpBtVAj5E69XamOdhSwZIzk=' 'wasm-unsafe-eval'; connect-src 'self' blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="format-detection" content="telephone=no,email=no,address=no">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#fff8e9">
+  <meta name="theme-color" content="#D8C1A5">
   <title>喵爪密码 · 让两只猫帮你敲密码</title>
   <meta name="description" content="趁你坐在电脑前，蓝猫和银渐层偷偷伸出了爪子。选好长度和字符，让两只猫帮你敲出一串随机密码。只在本机生成。">
   <meta property="og:title" content="喵爪密码 · 让两只猫帮你敲密码">
@@ -127,69 +127,117 @@ nav svg{width:1.31em;height:1.31em;stroke-width:2.15}
 #password span{display:inline-block}
 #password .cursor{opacity:1!important;color:transparent!important;text-shadow:none!important}
 
-body{overflow:hidden}
-#app{position:relative;width:100%;height:var(--vh);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;background:linear-gradient(110deg,#efc79f,#fde3bc)}
-#stage{position:absolute;inset:0;perspective:none;isolation:isolate;cursor:grab}
+body{overflow:hidden;background:#d4b698;--glow:#acedd2;--key:#d0ffe9;--pad:clamp(16px,2.45vw,42px);--bar:clamp(40px,5.35vh,52px)}
+#app{position:relative;width:100%;height:var(--vh);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#ddc6ad}
+#stage{position:absolute;inset:0;perspective:none;isolation:isolate;cursor:grab;background-position:center;background-size:cover;background-repeat:no-repeat}
 #stage:active{cursor:grabbing}
-#stage canvas{position:absolute;inset:0;z-index:2;pointer-events:none}
-.screen{position:absolute;top:0;left:0;transform-origin:0 0;color:var(--ink);background:radial-gradient(75% 88% at 100% 0,#e4f6ec 0%,#e4f6ec00 92%),linear-gradient(150deg,#fffaed,#fffdf7 50%,#fff4e4);cursor:auto}
-.ready .screen{width:800px;height:426.67px;font-size:19px;will-change:transform}
-.ready .screen .settings{width:75%;left:46.6%;font-size:.92em}
-#orbit,#state{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));right:1.65vw;display:flex;align-items:center;gap:10px;z-index:3}
-#orbit button,#state{padding:0 16px;height:41px;color:var(--ink);background:#fffaf0f5;font-size:14px;font-weight:655;border-radius:24px;box-shadow:0 2px 0 #cab29a,0 4px 14px #46311e26;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #fffdf6;gap:8px}
-#orbit button{transition:transform .14s,background-color .14s}
-@media(hover:hover){#orbit button:hover{background:white;transform:translateY(-1px)}}
-#orbit button:active{transform:translateY(2px);box-shadow:0 2px 6px #46311e22}
-#orbit #near svg{fill:#ffca80;stroke-width:2.1}
-#orbit #reset{width:41px;padding:0}
-#orbit svg{width:19px;height:19px;stroke-width:1.7}
-#state{right:50%;transform:translateX(50%);white-space:nowrap;font-size:13px}
-body:not(.ready) #stage{background:url('cover.webp') center center / 100% 100% no-repeat}
-body:not(.ready) .screen{top:7.1%;left:24.2%;width:51.6%;height:46%;font-size:clamp(12px,1.12vw,20px)}
-body:not(.ready) .settings{width:75%;left:46%}
-@media(max-aspect-ratio:10999/10000){
- .ready .screen{width:375px;font-size:16px}
- .ready .screen .settings{left:50%;width:83%;font-size:1em}
- .ready .screen .actions{width:79%;left:50.2%}
- .ready .screen header{top:4.4%}
- #orbit{bottom:calc(13px + env(safe-area-inset-bottom));right:14px}
- #orbit button{height:37px;font-size:13px;padding:0 13px}
- #orbit #reset{width:37px}
- body:not(.ready) #stage{background-size:110% auto;background-position:center bottom calc(46px + env(safe-area-inset-bottom));background-color:#fff5e7}
- body:not(.ready) .screen{left:0;top:0;width:100%;height:calc(100% - 41vw - 46px - env(safe-area-inset-bottom));font-size:clamp(13px,4vw,18px)}
- #state{bottom:calc(4px + env(safe-area-inset-bottom));height:38px}
- body:not(.ready) .settings{width:82%;left:50%}
-}
-@media(min-aspect-ratio:11/10) and (max-width:1050px){
- .ready .screen{font-size:21px}
- .ready .screen .settings{width:79%}
- #orbit button{height:33px;font-size:12px;padding:0 10px}
- #orbit #reset{width:33px}
- #orbit{bottom:12px}
-}
-#stage canvas{width:100%;height:100%}
-.cat-view .screen{pointer-events:none}
-.cat-view .screen>*{opacity:.43;filter:blur(3px)}
-
-@media(min-aspect-ratio:11/10){
- body:not(.ready) .screen{clip-path:polygon(0 0,100% 0,100% 99%,95% 99%,91% 91%,89% 90%,87% 100%,13% 100%,11% 90%,9% 91%,5% 99%,0 99%)}
- body:not(.ready) .settings{width:74%;left:45%}
-}
-#trick:after{content:'';width:.34em;height:.34em;border-top:2px solid;border-right:2px solid;transform:rotate(45deg);margin-left:.48em;margin-right:.1em}
-#trick:hover{background:#bde6d8}
-.performing .settings{opacity:.86}
-.performing .actions{opacity:.70}
-.settings,.actions{transition:opacity .21s}
-.ready .screen .settings{width:71%;left:50%}
-@media(max-aspect-ratio:10999/10000){.ready .screen .settings{width:83%}}
-
+#stage canvas{position:absolute;inset:0;z-index:2;pointer-events:none;width:100%;height:100%}
+.screen{position:absolute;top:0;left:0;transform-origin:0 0;background:linear-gradient(153deg,#131b22,#090e15 42%,#0b121b 69%,#111d21);color:var(--key);cursor:auto;box-shadow:0 0 0 1px #0d131b,inset 0 0 55px #0007}
+.screen:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 53%,#c3e3ff03 53.3%,transparent 91%),repeating-linear-gradient(transparent,transparent 2px,#c4fff704 2px,#c4fff704 3px)}
+.ready .screen{width:900px;height:312px;font-size:19px}
+header,#orbit,#state{position:absolute;z-index:4;gap:10px}
+header{inset:calc(var(--pad) + env(safe-area-inset-top)) var(--pad) auto;width:auto;justify-content:space-between;height:var(--bar);pointer-events:none}
+nav,.status,#orbit,#state{display:flex;align-items:center;border:1px solid #fffff952;color:#fff9e8;pointer-events:auto;border-radius:calc(var(--bar)/2);background:linear-gradient(117deg,#1d2925df,#182722c9);box-shadow:inset 0 1px #fff2,0 4px 14px #28170517;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);height:var(--bar);overflow:hidden;gap:0;margin:0}
+header button,#orbit button,#trick{color:inherit;font-size:clamp(13px,.92vw,16px);font-weight:560;padding:0 14px;height:100%;min-width:var(--bar);width:auto;line-height:1;letter-spacing:.045em;gap:9px;border-radius:0;background:transparent}
+#help{padding:0 12px 0 16px;color:#ffe2a5}
+#help svg{border:none;padding:0;width:24px;height:24px}
+header button+button,#orbit button+button{border-left:1px solid #fff2}
+header button svg,#orbit svg{width:19px;height:19px;stroke-width:1.8}
+#trick,#options{padding-right:18px}
+#trick:before,#trick:after{display:none}
+#options strong{font-size:1.08em;font-weight:640;letter-spacing:.04em;padding:0 .8em 0 .33em;line-height:1.28;border-right:1px solid #fff3;color:#caf4d9}
+#orbit{right:var(--pad);bottom:calc(var(--pad) * .72 + env(safe-area-inset-bottom));height:calc(var(--bar) - 3px)}
+#orbit button{padding:0 16px;font-size:13px}
+#orbit #near{color:#ffedcb}
+#state{right:50%;transform:translateX(50%);bottom:18px;font-size:13px;padding:0 18px;white-space:nowrap}
+@media(hover:hover){header button:hover,#orbit button:hover,#trick:hover{background:#f1ffec1c}}
+header button:active,#orbit button:active{background:#151a20b8}
+.result{top:8%;height:48%;width:89%;justify-content:center}
+.readout{height:80%}
+#greeting{font-size:2em;line-height:1.22;font-weight:590;letter-spacing:.12em;text-shadow:0 0 .39em #6cfdac7a,0 0 1.6em #72eeb956;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+#greeting span{width:.062em;background:var(--key);height:1em;margin-left:.07em;box-shadow:0 0 .35em #91ffc790;animation:blink 1.5s ease infinite}
+@keyframes blink{0%,40%,100%{opacity:1}61%,82%{opacity:.05}}
+.asleep .result{top:13%}
+.asleep .readout{height:100%}
+.asleep #strength{display:none}
+#password{color:var(--key);text-shadow:0 0 .36em #92eeaa66;letter-spacing:0;font-weight:540}
 #password:not(.bad) span{width:.65em;text-align:center;box-sizing:border-box}
-#password .cursor{border:0;margin:0;box-shadow:inset 2px 0 var(--teal)}
-#greeting{font-weight:710;font-size:2.07em;letter-spacing:.065em;line-height:1.36;white-space:nowrap;color:var(--ink)}
-#greeting span{color:var(--mint);letter-spacing:0}
-.asleep .readout{transform:translateY(15%)}
-.asleep .actions button:disabled{opacity:.43}
-@media(max-aspect-ratio:10999/10000){#greeting{font-size:1.72em}}
+#password .digit{color:#ffdd9d}#password .sym{color:#94e6ff}
+#password .cursor{border:0;margin:0;box-shadow:inset 2px 0 var(--key)}
+#strength{color:#89c7a9;font-size:.78em;height:22%;gap:.52em;letter-spacing:.09em}
+#strength[data-level="1"]{color:#eca087}
+#strength[data-level="2"]{color:#ffda9d}
+.actions{top:62%;height:17.3%;gap:.62em;width:90%}
+.actions button,#generate{border:1.4px solid #8adfba59;border-radius:.48em;background:#0a161ebd;color:#b2dbcb;box-shadow:none;font-size:1.01em;letter-spacing:.06em;font-weight:600;padding:0 1.15em;min-height:0;transition:transform .18s,border .18s,background .18s}
+.actions button:disabled{opacity:.49}
+.actions button svg{height:1.18em;width:1.18em;stroke-width:1.9}
+#reveal,#copy{min-width:0;aspect-ratio:1;padding:0;width:auto}
+#copy span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#generate{background:linear-gradient(180deg,#28513fee,#1f4037);border:1px solid #8bd4aaad;box-shadow:0 0 1.25em #48895940,inset 0 0 .72em #83ffbf12;color:#e2ffea;padding:0 1.56em}
+#generate svg{width:1.08em;height:1.08em}
+#copy.copied{background:#305a48;color:#c3ffc9;border-color:#9ac9ad;box-shadow:none}
+@media(hover:hover){.actions button:hover:not(:disabled),#generate:hover{background:#356354;transform:translateY(-1px);border-color:#c3ffdb}}
+.actions button:active:not(:disabled),#generate:active{transform:translateY(2px);box-shadow:inset 0 1px 8px #05201478}
+.performing .actions{opacity:.56}
+#toast{background:#172725;color:#d0ffe9;bottom:3%;font-size:.72em;padding:4px .86em}
+.overlay{background:#221b1980;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.sheet{border-radius:21px;background:#fffcf4;box-shadow:0 20px 90px #2415116e;color:#2f3632;padding:30px;--teal:#3e7a65;--ink:#22392e}
+.sheet h2{font-weight:650;letter-spacing:.06em;margin-bottom:20px}
+.sheet p{font-size:15px;color:#535650}
+.sheet .press{border-radius:11px;background:#1f493b;color:#f7fff3;border:0;box-shadow:0 3px 8px #204a371e;margin-top:22px}
+.sheet button.close{top:17px}
+.sheet .length{width:100%;gap:14px}
+#count{font-size:17px}
+.sheet .types{width:100%;padding:0;display:flex}
+.sheet .types:before{display:none}
+.choices{width:100%;gap:8px}
+.choices label{flex:auto}
+.choices span{gap:5px;font-size:15px;border-radius:9px;background:#eeeae2;justify-content:center}
+.choices input:checked+span{background:#e2ece1}
+#presets{display:flex;gap:8px}
+#presets button{flex:1;border-radius:8px;border:1px solid #dbd7ca;font:560 15px var(--mono);height:38px}
+#presets [aria-pressed="true"]{background:#325c4e;color:white;border-color:#325c4e}
+#char-warn{color:#ad4824}
+#tuning p{margin:16px 0 8px}
+.skip{font-size:14px}
+.cat-view .screen{pointer-events:none}
+.cat-view .screen>*{opacity:.22;filter:blur(4px)}
+body:not(.ready) #stage{background:url('cover.webp') center / 100% 100% no-repeat}
+body:not(.ready) .screen{top:13.7%;left:14.35%;width:71.3%;height:41.4%;font-size:clamp(12px,1.46vw,30px)}
+@media(max-aspect-ratio:10999/10000){
+ body{--pad:clamp(12px,3.8vw,24px);--bar:40px}
+ header button,#orbit button,#trick,#options{font-size:13px;min-width:38px;padding:0 11px}
+ #help{padding:0 10px 0 12px}#help svg{width:21px;height:21px}
+ #orbit button{padding:0 13px}
+ .result{top:13%;height:40%;width:90%}
+ .asleep .result{top:17%}
+ #greeting{font-size:1.86em}
+ .actions{top:60%;height:14%;gap:10px}
+ .actions button,#generate{font-size:1.02em;border-radius:.55em}
+ #generate{padding:0 1.15em}
+ .sheet{padding:22px}
+ .choices{gap:5px}
+ .choices span{font-size:14px;gap:3px}
+ .skip{flex-wrap:wrap}
+ #orbit{bottom:calc(15px + env(safe-area-inset-bottom))}
+ body:not(.ready) #stage{background-size:119% auto;background-color:#e3cbb3;background-position:center bottom 15%}
+ body:not(.ready) .screen{top:15%;left:0;width:100%;height:49%;font-size:clamp(14px,4.7vw,24px);box-shadow:0 0 0 9px #c6b29b}
+}
+@media(max-width:357px){#trick span{display:none}.choices span{font-size:13px}#presets{gap:4px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+
+#password .pending:not(.cursor){display:none}
+#password .cursor{width:.065em!important}
+#password{font-weight:545}
+@media(min-aspect-ratio:11/10){
+  .result:not(.asleep .result){top:10%;height:46%}
+  .readout{height:76%}
+  .screen #password{max-height:100%}
+}
+#stage{background-color:#d0b195}
+
+@media(max-width:460px){.screen .actions button{min-height:44px}#orbit{height:40px}}
 </style>
 </head>
 <body>
@@ -207,27 +255,23 @@ body:not(.ready) .settings{width:75%;left:46%}
     <symbol id="i-paw" viewBox="0 0 32 32"><g fill="currentColor" stroke="none">
       <ellipse cx="5" cy="12.4" rx="3.4" ry="4.7" transform="rotate(-27 5 12)"/><ellipse cx="12" cy="6.5" rx="3.5" ry="4.8" transform="rotate(-10 12 7)"/><ellipse cx="20.7" cy="6.5" rx="3.5" ry="4.8" transform="rotate(10 21 7)"/><ellipse cx="27.2" cy="13" rx="3.3" ry="4.6" transform="rotate(26 27 13)"/>
       <path d="M16 13c5.3 0 7.2 4.6 10 8.4 3.5 5-1 10-6.1 8-2.2-.9-5.5-.9-7.8 0-5.1 2-9.5-3-6-8C9 17.6 10.6 13 16 13Z"/></g></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h4m6 0h8M3 17h9m6 0h3"/><circle cx="10" cy="7" r="2.75"/><circle cx="15" cy="17" r="2.75"/></symbol>
+    <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M3 7.5h2c4.7 0 6.3 9 11 9h5m-4-4 4 4-4 4M3 16.5h2c1.1 0 2.3-.8 3-1.9M14 8.7a3 3 0 0 1 2-1.2h5m-4-4 4 4-4 4"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4.5 6.5H7L9 4h6l2 2.5h2.5A2.5 2.5 0 0 1 22 9v9q0 2-2.5 2H4.5Q2 20 2 18V9a2.5 2.5 0 0 1 2.5-2.5Z"/><circle cx="12" cy="13" r="3.8"/></symbol>
   </defs>
 </svg>
 
 <main id="app">
- <div id="stage">
-<section class="screen" aria-label="随机密码生成器">
-    <header>
-      <h1><svg viewBox="0 0 44 39" aria-hidden="true">
-        <path d="M4.7 15.4 5.6 5q.5-4.6 4.5-2.2l7.2 4.5a26 26 0 0 1 9.4 0l7.2-4.5q4-2.4 4.5 2.2l.9 10.4C47 28.3 38 37 22 37S-3 28.3 4.7 15.4Z" fill="#ffca80" stroke-width="2.8"/>
-        <path d="M9 24h3m20 0h3" stroke="#f58b72" stroke-width="3.8"/>
-        <path d="M13.8 17.8v2.8m16.4-2.8v2.8" stroke-width="3.8"/>
-        <path d="M18 24q1.9 3.3 4 .2 2.1 3.1 4-.2m-5.2-2 1.2.8 1.2-.8" stroke-width="2.2"/>
-      </svg>喵爪密码</h1>
-      <button type="button" id="trick" title="试试下一种动作" aria-live="polite">飞扑键盘</button>
-      <nav aria-label="设置和帮助">
+<header><nav aria-label="喵爪密码">     <button id="help" aria-label="使用说明" title="使用说明"><svg viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M4 18 5 7q.3-3 3-1.6l8 4q4-1 8 0l8-4q2.7-1.4 3 1.6l1 11C41 31 30 35 20 35S-1 31 4 18Z" fill="currentColor" stroke="none"/>
+      <g stroke="#241e2b" stroke-width="2.3"><path d="M10 21q2.7 3 5 0m10 0q2.7 3 5 0m-13 5q1.8 2.6 3 .3 1.2 2.3 3-.3"/></g></svg></button>
         <button id="sound" aria-label="关闭音效" title="关闭音效" aria-pressed="true"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
-        <button id="help" aria-label="使用说明" title="使用说明"><svg aria-hidden="true"><use href="#i-help"/></svg></button>
-      </nav>
-    </header>
+     <button id="trick" title="换个动作" class="glass" aria-label="飞扑键盘，换个动作"><svg><use href="#i-cycle"/></svg><span aria-live="polite">飞扑键盘</span></button>
+</nav><div class="status"><button type="button" id="options" title="密码设置" aria-label="密码设置"><strong id="badge">16 位</strong><svg><use href="#i-sliders"/></svg></button></div></header>
+  <div id="stage">
+<section class="screen" aria-label="随机密码生成器">
     <div class="result">
-      <div class="readout" id="readout"><div id="greeting" hidden>嘘，猫睡着了<span>…</span></div><div id="password" dir="ltr" translate="no" class="notranslate" tabindex="0" aria-label="随机密码"></div></div>
+      <div class="readout" id="readout"><h1 id="greeting" hidden>喵爪密码<span aria-hidden="true"></span></h1><div id="password" dir="ltr" translate="no" class="notranslate" tabindex="0" aria-label="随机密码"></div></div>
       <button id="strength" title="查看密码强度"><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="rating"></span></button>
     </div>
     <div class="actions">
@@ -235,28 +279,12 @@ body:not(.ready) .settings{width:75%;left:46%}
       <button id="copy"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button>
       <button class="primary" id="generate"><svg aria-hidden="true"><use href="#i-paw"/></svg><span>生成密码</span></button>
     </div>
-    <div class="settings">
-      <div class="length">
-        <label for="length">长度</label>
-        <div class="rail">
-          <div class="track"><b></b></div><span class="thumb"></span>
-          <input aria-label="密码长度" id="length" type="range" min="8" max="64" step="1" value="16">
-        </div>
-        <output id="count" for="length">16</output>
-      </div>
-      <div class="types" role="group" aria-label="字符类型"><div class="choices">
-            <label title="大写字母"><input type="checkbox" name="chars" value="upper" checked aria-label="大写字母"><span><svg><use href="#i-check"/></svg>A-Z</span></label>
-            <label title="小写字母"><input type="checkbox" name="chars" value="lower" checked aria-label="小写字母"><span><svg><use href="#i-check"/></svg>a-z</span></label>
-            <label title="数字"><input type="checkbox" name="chars" value="number" checked aria-label="数字"><span><svg><use href="#i-check"/></svg>0-9</span></label>
-            <label title="符号"><input type="checkbox" name="chars" value="symbol" checked aria-label="符号"><span><svg><use href="#i-check"/></svg>!@#</span></label>
-          </div></div>
-    </div>
     <div id="toast" role="status" aria-live="polite"></div>
   </section>
  </div>
-  <div id="orbit" hidden>
+  <div id="orbit" class="glass" hidden>
     <button title="近看小猫" id="near"><svg viewBox="0 0 24 24"><path d="M3 10 3.5 3 9 6.5q3-1 6 0L20.5 3l.5 7c4 7-2 11-9 11s-13-4-9-11Z"/><path d="M8 12v1m8-1v1m-5 3h2"/></svg><span>看猫</span></button>
-    <button title="切换视角" id="angle" aria-label="切换视角"><svg viewBox="0 0 24 24"><path d="m12 2 8.6 5v10L12 22l-8.6-5V7ZM3.4 7l8.6 5 8.6-5M12 12v10M8 4.6l8.4 5"/></svg><span>换个视角</span></button>
+    <button title="切换视角" id="angle" aria-label="切换视角"><svg><use href="#i-camera"/></svg><span>视角</span></button>
     <button title="回到正面" id="reset" aria-label="回到正面" hidden><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.9 7M4 4v6h6"/></svg></button>
   </div>
   <div id="state" role="status">正在布置书桌…</div>
@@ -265,12 +293,33 @@ body:not(.ready) .settings{width:75%;left:46%}
   <section role="dialog" aria-modal="true" aria-labelledby="dialog-title" class="sheet">
     <button class="close" id="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
     <h2 id="dialog-title"></h2>
+    <div id="tuning" hidden>
+      <div class="length">
+        <label for="length">长度</label>
+        <div class="rail">
+          <div class="track"><b></b></div><span class="thumb"></span>
+          <input aria-label="密码长度" id="length" type="range" min="8" max="64" step="1" value="16">
+        </div>
+        <output id="count" for="length">16</output>
+      </div>
+      <p>包含的字符 <small id="char-warn" hidden>请保留一种字符</small></p>
+      <div class="types" role="group" aria-label="字符类型"><div class="choices">
+            <label title="大写字母"><input type="checkbox" name="chars" value="upper" checked aria-label="大写字母"><span><svg><use href="#i-check"/></svg>A-Z</span></label>
+            <label title="小写字母"><input type="checkbox" name="chars" value="lower" checked aria-label="小写字母"><span><svg><use href="#i-check"/></svg>a-z</span></label>
+            <label title="数字"><input type="checkbox" name="chars" value="number" checked aria-label="数字"><span><svg><use href="#i-check"/></svg>0-9</span></label>
+            <label title="符号"><input type="checkbox" name="chars" value="symbol" checked aria-label="符号"><span><svg><use href="#i-check"/></svg>!@#</span></label>
+          </div></div>
+      <label class="skip"><input type="checkbox" id="skip">避开易混字符 <code>0 O o 1 I l</code></label>
+      <p>常用长度</p>
+      <div id="presets"><button>8</button><button>12</button><button>16</button><button>24</button><button>32</button><button>64</button></div>
+      <button class="press primary" id="accept"><svg><use href="#i-paw"/></svg>生成密码</button>
+    </div>
     <div id="guide" hidden>
-      <p>拖动长度滑杆，松手后小猫就开工。点「生成密码」可以再来一次。点标题旁的绿色动作名，可以依次体验 8 种小剧情。</p>
-      <p>点一只猫就能让它单独上场。点「看猫」可以凑近看，拖动书桌周围可以换个角度。调整长度或字符类型会立即换一串密码。</p>
+      <p>点「生成密码」叫醒小猫。点右上角的位数调整长度和字符类型，点左上角的动作名可以体验八种小剧情。</p>
+      <p>点一只猫就能让它单独上场。点「看猫」可以凑近看，拖动书桌周围可以换个角度。点「视角」可以看到坐在电脑前的人。</p>
       <p>点眼睛可以隐藏密码。复制后，记得把它存进你的密码管理器。每个账号请用不同的密码。</p>
       <p>密码由浏览器用安全随机数在本机生成，网页不会保存或上传。复制后，系统剪贴板可能保留密码。</p>
-      <label class="skip"><input type="checkbox" id="skip">避开易混字符 <code>0 O o 1 I l</code></label>
+
     </div>
     <div id="details" hidden>
       <p id="estimation"></p><p>长度越长、可选字符越多，通常就越难猜。每种选中的字符都至少出现一次。</p>
@@ -332,7 +381,7 @@ body:not(.ready) .settings{width:75%;left:46%}
      q.start=main?0:duo?.159:fast?2.86:3.79;
      q.fly=q.start+(fast?.631:mode===7&&!main?.59:.936);
      q.land=q.fly+(fast?.398:.485);
-     q.endX=duo?-138:fast?49:mode===7?60:mode===4?91:92;
+     q.endX=duo?-146:fast?49:mode===7?60:mode===4?91:92;
      q.fromX=duo?-155:-109;
      q.walk=duo?.29:fast?.594:mode===7?.79:mode===4?1.035:.881+.012*(n%4);
      q.walkEnd=q.land+.146+q.walk;
@@ -402,10 +451,12 @@ body:not(.ready) .settings{width:75%;left:46%}
    const flight=u=>u*(.84+u*(.48-.32*u));
    x+=34*ready+(q.fromX+356)*flight(jump)+(q.endX-q.fromX)*travel;
    x+=(-122-q.endX)*running;
-   if(q.duo)x-=16*running;
-   const end=q.duo?-138:-122;
-   x+=(-360-end)*flight(home)-30*curl;
-   y-=27*ready+62*jump+7*travel-8*pivot-67*home-21*curl;
+   if(q.duo)x-=24*running;
+   const end=q.duo?-146:-122;
+   // Follow a shallow arc through each turn, rather than spinning about the spine.
+   const arc=sin(PI*pivot),settle=sin(PI*curl);
+   x+=(-360-end)*flight(home)-30*curl+(q.duo?5:12)*arc-10*settle;
+   y-=27*ready+62*jump+7*travel-8*pivot-67*home-21*curl+9*arc+13*settle;
    a-=.13*ready-.36*jump-.013*travel+3.098*pivot;
    a-=.256*home;
    a=lerp(a,1.328,curl);
@@ -415,7 +466,7 @@ body:not(.ready) .settings{width:75%;left:46%}
 
  function pose(show,cat,t,idle=0){
    const naming=cat==='blue'?'Blue':'Silver',d=sign(cat),q=show?.cats[cat]||{d,steps:[]};
-   const joints={},contacts=[];
+   const joints={},contacts=[],limbs=[];
    function put(name,point,rot=[0,0,0],scale=[1,1,1]){
      joints[naming+name]=[...point,...rot,...scale];
    }
@@ -433,9 +484,9 @@ body:not(.ready) .settings{width:75%;left:46%}
      flight=front+back;returning=s(q.turn,q.turned,t);
      turn=sin(PI*returning);swivel=s(q.back+.103,q.finish-.174,t);turn2=sin(PI*swivel);
      const sleep=q.nap?pulse(t,q.walkEnd-.036,q.walkEnd+.209,q.turn-.341,q.turn-.01):0;
-     headUp=pulse(t,q.start+.181,q.fly-.293,q.finish-.519,q.finish-.065)*(1-sleep);
-     alert=pulse(t,q.start+.094,q.start+.227,q.finish-.525,q.finish-.369)*(1-sleep);
-     stand=pulse(t,q.fly-.59,q.fly-.163,q.back+.298,q.finish-.225)*(1-sleep);
+     headUp=pulse(t,q.start+.181,q.fly-.293,q.finish-.345,q.finish-.025)*(1-sleep);
+     alert=pulse(t,q.start+.094,q.start+.227,q.finish-.342,q.finish-.158)*(1-sleep);
+     stand=pulse(t,q.fly-.59,q.fly-.163,q.finish-.42,q.finish-.086)*(1-sleep);
      flick=pulse(t,q.start+.009,q.start+.135,q.start+.213,q.start+.416);
      crouch=pulse(t,q.fly-.28,q.fly-.097,q.fly-.046,q.fly+.107)+pulse(t,q.out-.209,q.out-.074,q.out-.049,q.out+.12);
      launch=pulse(t,q.fly-.093,q.fly+.031,q.fly+.075,q.fly+.25)+pulse(t,q.out-.093,q.out+.031,q.out+.075,q.out+.25);
@@ -470,34 +521,44 @@ body:not(.ready) .settings{width:75%;left:46%}
    const [x,y,z,yaw]=at;
    put('_Cat',[x,y,z],[0,0,yaw]);
    const pitch=clamp(launch+max(0,stretch)*.55)-max(0,-stretch)*.91;
-   const walkBob=wiggle*wiggle*5;
-   const hips=27+breath+71*stand+8*flight-16*pitch-22*crouch-27*land+walkBob-5*turn+3*turn2;
-   const shoulder=27+breath+14*headUp+56*stand+8*flight+28*pitch-34*crouch-32*land+walkBob-10*turn;
+   // The forepaws catch the chest first. The pelvis travels on until the
+   // hind paws have taken the weight and then rebounds on a softer beat.
+   const catchAt=a=>pulse(t,a+.044,a+.172,a+.185,a+.334);
+   const hindCatch=q.land?catchAt(q.land)+catchAt(q.back):0;
+   const recover=a=>pulse(t,a+.106,a+.221,a+.242,a+.352);
+   const spring=q.land?recover(q.land)+recover(q.back):0;
+   let shoulderDrop=0,hipDrop=0,roll=0;
+   for(const b of q.steps){
+     const pressure=pulse(t,b.time-.031,b.time+.034,b.time+.052,b.time+.152);
+     if(b.paw<2)shoulderDrop+=pressure;else hipDrop+=pressure;
+     roll+=pressure*b.foot;
+   }
+   const hips=27+breath+71*stand+8*flight-16*pitch-22*crouch-6*land-21*hindCatch-3.5*hipDrop-5*turn+3*turn2;
+   const shoulder=27+breath+14*headUp+56*stand+8*flight+28*pitch-34*crouch-26*land+6*spring-4*shoulderDrop-10*turn;
    const len=1-.106*sleep+.058*flight-.179*turn-.165*turn2-.062*land+.058*reach;
    const hipY=55*len,foreY=-55*len;
    const bodyAngle=atan2(hips-shoulder,110*len);
-   put('Body',[0,0,(hips+shoulder)/2],[bodyAngle,.026*wiggle,0],[1+.032*sleep,len,1.091-.201*sleep+.022*land]);
-   const neck=-79-10*headUp-3*stand-17*flight+7*turn-14*reach;
-   const side=d*(-25*sleep-5*headUp-10*look)+wiggle*3.7;
-   const face=[side,neck,shoulder+13+21*headUp-17*flight-8*reach-5*peek-6*crouch+wiggle*1.9];
+   put('Body',[0,0,(hips+shoulder)/2],[bodyAngle,.026*wiggle+.039*roll+d*(.088*turn-.081*turn2),0],[1+.032*sleep,len,1.091-.201*sleep+.022*land]);
+   const neck=-76-17*headUp+(d<0?10:0)*sleep-6*stand-14*flight+7*turn-14*reach;
+   const glanceAhead=q.land?path(q,t+.096)[3]-yaw:0;
+   const side=d*(-33*sleep-5*headUp-10*look)+wiggle*3.7+16*glanceAhead;
+   const face=[side,neck,shoulder+6+23*headUp-12*flight-8*reach-5*peek-6*crouch+wiggle*1.9+7*land-4*hindCatch];
    bone('Neck',[0,foreY+6,shoulder-3],face,34);
-   const orient=yaw*(.322+.247*headUp+.035*peek-.531*look)-.045*d*sleep;
+   const orient=yaw*(.185+.618*headUp+.088*peek-.721*look)-(d===1?.17:.59)*d*sleep;
    const glance=show?.mode===1&&q.awake;
-   const turnHead=d*(-.288*pulse(t,(q.turn||99)-.163,q.turn||99,(q.turn||99)+.112,(q.turned||99)));
-   const faceRot=[-.235+.235*stand+.124*land-.203*pitch+.21*reach-.15*look,
-     d*((d===1?.29:.176)*sleep+.022+.204*look)+.028*wiggle,orient-yaw+turnHead];
-   put('Head',face,faceRot,[.448,.443,.438]);
+   const turnHead=.53*glanceAhead+d*(-.226*pulse(t,(q.turn||99)-.163,q.turn||99,(q.turn||99)+.112,(q.turned||99)));
+   const faceRot=[-.014+.018*stand+.124*land-.203*pitch+.21*reach-.15*look+.085*flight+.047*hindCatch,
+     d*((d===1?.35:.23)*sleep+.022+.204*look)+.028*wiggle-.091*glanceAhead,orient-yaw+turnHead];
+   put('Head',face,faceRot,[.368,.382,.366]);
    const blink=1-.995*Math.pow(max(0,cos((t-.932)*3.412+d*.52)),252)*(1-look);
    const open=alert<.22?0:clamp((alert-.22)/.78)*blink;
    for(const f of [-1,1]){
      const suffix=f===1?'R':'L';
-     const xx=f*(d===1?44:43),zz=-5.5;
-     const ratio=zz/89,w=104*(1-.09*ratio)*(1+.028*Math.exp(-(((ratio+.29)/.36)**2))),k=(1-abs(ratio)**2.28)**(1/2.28);
-     const pivot=[xx,-91*k*(1-abs(xx/(w*k))**2.18)**(1/2.18),zz];
+     const pivot=[f*40,-76,5];
      const eye=glance&&f===d?0:open;
      put('Eye'+suffix,pivot,[0,0,0],eye<.125?[.001,.001,.001]:[1,1,eye]);
      put('Smile'+suffix,pivot,[0,0,0],eye<.125?[1,1,1]:[.001,.001,.001]);
-     put('Ear'+suffix,[f*69,0,48],[-.16*sleep+.32*flick-.57*flight+.15*twitch*(d===f),
+     put('Ear'+suffix,[f*61,0,42],[-.16*sleep+.32*flick-.57*flight+.15*twitch*(d===f),
         f*(.12*sleep-.11*alert+.05*twitch+.23*flight),f*.056*flick]);
    }
    // IK is solved in the sagittal plane. Front elbows point back, stifles point forward.
@@ -511,36 +572,71 @@ body:not(.ready) .settings{width:75%;left:46%}
      if(q.land){
        const list=q.tracks[i],first=list[0],lead=(f===d?1:-1);
        if(t<first.time){
-         const wait=fore?-.102:.027;
+         const wait=fore?-.097+.023*lead:.028+.013*lead;
          const dt=t-q.fly-wait,span=first.time-q.fly-wait;
-         const air=fore?[f*16,-183+14*lead,66+10*lead]:[f*17,181+11*lead,60+12*lead];
-         const unfolded=mix(foot,air,s(0,span*.48,dt));
+         const air=fore?[f*(18+lead*3),-168+19*lead,61+14*lead]:[f*19,160+16*lead,60+14*lead];
+         const unfolded=mix(foot,air,s(0,span*(.44+.032*lead),dt));
+         if(!fore){
+           // Keep the rear toes in contact with the bed as the chest lifts.
+           const push=pulse(t,q.fly-.08,q.fly,q.fly+.018,q.fly+.117+.019*lead);
+           unfolded[2]-=push*(Z-25);
+           unfolded[1]+=push*max(0,t-q.fly)*283;
+         }
          const target=inverse(at,first.pos);
          // The landing target stays attached to the key as the trunk passes over it.
-         foot=mix(unfolded,target,s(span*.56,span,dt));
+         foot=mix(unfolded,target,s(span*(fore?.49:.46),span,dt));
          foot[2]=max(foot[2],9-66*flight);
-         tilt=(fore?.4:-.53)*flight;
+         tilt=(fore?.34-.14*lead:-.50+.12*lead)*flight;
        }else if(t<q.out){
          let j=0;while(list[j+1]&&list[j+1].time<=t)j++;
          const last=list[j],next=list[j+1]||{time:q.out-.017,pos:world(path(q,q.out),stance(i))};
-         const a=max(last.time+.033,next.time-(q.duo?.139:.177));
+         const pivoting=last.time<q.turned+.092&&next.time>q.turn;
+         const a=max(last.time+.038,next.time-(pivoting?.294:q.duo?.139:.201));
          const stride=s(a,next.time,t);
          foot=inverse(at,mix(last.pos,next.pos,stride));
          const lift=sin(PI*stride);
-         foot[2]+=lift*(fore?22:17);
-         tilt=-lift*.451;
+         if(pivoting){
+           // Follow the arc of the shoulder instead of cutting across the
+           // other leg. Both endpoints are still fixed to their keycaps.
+           const arc=stance(i);
+           arc[0]+=f*10;arc[1]+=(fore?-1:1)*4;
+           arc[2]=foot[2];
+           foot=mix(foot,arc,lift*.85);
+         }
+         foot[2]+=lift*(fore?22:17)*(1+.095*lead);
+         tilt=-lift*(fore?.381:.294);
          if(lower>0)foot=mix(foot,fore?[f*19-11*d,-104,9]:[f*21,22,9],lower);
          if(fore){
            const prep=s(q.out-.085,q.out,t);
            foot=mix(foot,[f*17,-104,44],prep);
          }
        }else{
-         const v=(t-q.out)/(q.back-q.out),landAt=fore?.934+.04*lead:1.116+.049*lead;
+         const v=(t-q.out)/(q.back-q.out),landAt=fore?1+.035*lead:1.154+.043*lead;
          const start=fore?[f*17,-104,44]:stance(i);
-         const mid=fore?[f*17,-174+15*lead,62+9*lead]:[f*19,179+11*lead,66+13*lead];
-         foot=mix(mix(start,mid,s(fore?0:.054,.458,v)),foot,s(.495,landAt,v));
-         tilt=(fore?.43:-.54)*flight;
-         foot[2]+=turn2*(8+8*f*sin(PI*4*swivel));
+         const mid=fore?[f*18,-164-17*lead,59-11*lead]:[f*19,159-16*lead,62-13*lead];
+         const flying=mix(start,mid,s(fore?0:.062,.46-.039*lead,v));
+         if(!fore)flying[2]-=(Z-35)*s(.223,.055,v);
+         // Three small steps around the centre of the cushion. A diagonal
+         // pair lifts first while the opposite pair supports the body.
+         const begin=q.back+.103,end=q.finish-.174,span=end-begin;
+         const phase=(t-begin)/span;
+         const footfall=fore?-.071*lead+.012:-.005+.071*lead;
+         const planted=u=>world(path(q,begin+clamp(u)*span),stance(i));
+         let anchor=planted(0),raise=0;
+         for(let k=0;k<3;k++){
+           const touchdown=.258+k*.303+footfall;
+           const stride=s(touchdown-.181,touchdown,phase);
+           const lift=sin(PI*stride);
+           anchor=mix(anchor,planted(k===2?1:touchdown+.067),stride);
+           raise+=lift;
+         }
+         const bed=inverse(at,anchor);
+         bed[2]+=raise*(fore?16:12);
+         bed[0]+=raise*f*5;
+         const settle=s(.738,1.08,phase);
+         foot=mix(flying,mix(bed,foot,settle),s(.46-.032*lead,landAt,v));
+         foot[2]=max(foot[2],34-Z-settle);
+         tilt=(fore?.35+.11*lead:-.49-.094*lead)*flight-.27*raise;
        }
      }else if(q.reach){
        if(i===(d===1?0:1)){
@@ -563,6 +659,7 @@ body:not(.ready) .settings{width:75%;left:46%}
        const rest=mix(base,ankle,.21);rest[2]=14;rest[0]=f*20;
        const elbow=mix(rest,joint,stand);
        elbow[1]=lerp(elbow[1],.52*base[1]+.48*ankle[1]+5,.62*flight);
+       limbs.push([base,elbow,ankle]);
        bone(part+'0',base,elbow,40);bone(part+'1',elbow,ankle,23);
      }else{
        const hock=mix(ankle,base,.32);
@@ -572,6 +669,7 @@ body:not(.ready) .settings{width:75%;left:46%}
        const restKnee=[f*23,23,17];
        const stifle=mix(restKnee,joint,stand);
        hock[2]=lerp(13,hock[2],stand);hock[1]=lerp(54,hock[1],stand);
+       limbs.push([base,stifle,hock,ankle]);
        bone(part+'0',base,stifle,45);bone(part+'1',stifle,hock,22);
        bone(part+'2',hock,ankle,16);
      }
@@ -591,15 +689,23 @@ body:not(.ready) .settings{width:75%;left:46%}
      mix([-63*d,-1,9],[-32*curl+12*wave,232,hips+65+5*wave],raised),
      mix([d*(-54+3*sin(time*2.75)),-47,10+2*sin(time*3.2)],[-25*curl+22*wave,255,hips+39+10*wave],raised)
    ];
-   const lift=flight**.75;
+   const lift=ease(flight);
    for(let i=1;i<tail.length;i++){
-     tail[i]=mix(tail[i],[8*sin(t*8-i),85+i*31,hips+10-17*sin(.69*i)+i*(land*9+11*max(0,-stretch))],lift);
+     const lag=.022*i;
+     const delayed=q.land?path(q,t-lag)[3]-yaw:0;
+     tail[i]=mix(tail[i],[8*sin(t*8-i*.49),85+i*31,hips+10-17*sin(.69*i)+i*(land*9+11*max(0,-stretch))],lift);
      tail[i][1]-=turn*i*6;
      if(q.duo){
        tail[i][2]-=i*6*back;
        tail[i][0]+=d*9*back*i;
      }
-     tail[i][2]+=i*(5*turn-2.5*turn2);
+     // The base follows the pelvis. Progressively later motion at the tip
+     // carries through the turn and dies away once the cat is curled up.
+     const settle=q.land?pulse(t-lag,q.back+.082,q.back+.292,q.finish-.371,q.finish-.141):0;
+     const swish=q.land?d*sin(11.8*(t-q.back-lag))*settle:0;
+     tail[i][0]+=i*(3.2*swish-10.8*delayed*raised);
+     tail[i][1]-=i*min(1,abs(delayed))*3.2*raised;
+     tail[i][2]+=i*(5*turn-1.3*turn2+2.4*settle)+4*swish;
    }
    const curve=u=>{
      const i=min(5,Math.floor(u*6)),k=u*6-i;
@@ -611,7 +717,7 @@ body:not(.ready) .settings{width:75%;left:46%}
      const end=curve((i+1)/23);bone('Tail'+i,prev,end,10,1,20);prev=end;
    }
    const head=world(at,face);
-   return {joints,contacts,ground:at,look:head[2],head};
+   return {joints,contacts,limbs,ground:at,look:head[2],head};
  }
  window.PawShow={pose,plan};
 })();
@@ -843,9 +949,10 @@ body:not(.ready) .settings{width:75%;left:46%}
     stop();copyReset();revision++;
     const enabled=active(),length=+range.value,skip=$('skip').checked;
     const show=window.PawShow.plan(length,who||'both');
-    $('trick').textContent=show.title;
+    $('trick').querySelector('span').textContent=show.title;
     $('trick').setAttribute('aria-label',show.title+'，切换到下一种长度和动作');
     $('count').textContent=length;
+    $('badge').textContent=length+' 位';
     document.querySelector('.rail').style.setProperty('--ratio',(length-8)/56);
     try {
       secret=window.CatKeys.generate(length,enabled,skip);
@@ -869,14 +976,34 @@ body:not(.ready) .settings{width:75%;left:46%}
   }
   function dialog(panel,title){
     stop();
+    if(panel==='tuning'){
+      for(const box of [...checks,$('skip')])box.dataset.original=box.checked?'1':'0';
+    }
     lastFocus=document.activeElement;
     $('dialog-title').textContent=title;
-    for(const id of ['manual','details','guide'])$(id).hidden=id!==panel;
+    for(const id of ['manual','details','guide','tuning'])$(id).hidden=id!==panel;
     $('overlay').hidden=false;
     $('app').inert=true;
     $('close').focus({preventScroll:true});
   }
-  function close(){
+  let pending=16;
+  function selectPreset(n){
+    pending=Number(n);range.value=pending;$('count').textContent=pending;
+    document.querySelector('.rail').style.setProperty('--ratio',(pending-8)/56);
+    for(const el of qa('#presets button'))el.setAttribute('aria-pressed',String(Number(el.textContent)===pending));
+  }
+  $('options').onclick=()=>{
+    $('char-warn').hidden=true;range.dataset.prev=range.value;selectPreset(+range.value);
+    dialog('tuning','密码设置');
+  };
+  for(const button of qa('#presets button'))button.onclick=()=>selectPreset(button.textContent);
+  $('accept').onclick=()=>{
+    range.value=pending;
+    close(true);generate('both');
+  };
+  function close(apply){
+    if(apply!==true&&!$('tuning').hidden)selectPreset(+range.dataset.prev);
+    if(apply!==true&&!$('tuning').hidden)for(const box of [...checks,$('skip')])box.checked=box.dataset.original==='1';
     $('manual-value').value='';
     $('overlay').hidden=true;$('app').inert=false;
     if(lastFocus)lastFocus.focus({preventScroll:true});
@@ -909,6 +1036,7 @@ body:not(.ready) .settings{width:75%;left:46%}
       $('manual-value').focus();$('manual-value').select();return;
     }
     clearTimeout(copyTimeout);
+    toast('密码已复制');
     $('copy').classList.add('copied');assignIcon('copy','check');
     $('copy').querySelector('span').textContent='已复制';
     copyTimeout=setTimeout(copyReset,1800);
@@ -951,14 +1079,14 @@ body:not(.ready) .settings{width:75%;left:46%}
     range.value=presets.find(n=>n>Number(range.value))||8;
     generate('both');
   };
-  range.oninput=()=>generate();
+  range.oninput=()=>{if($('tuning').hidden)generate();else selectPreset(range.value)};
   range.addEventListener('pointerdown',prepareSound);
-  range.onchange=()=>{if(+$('count').textContent!==+range.value)generate();if(!typing)play('both',window.PawShow.plan(+range.value,'both'))};
+  range.onchange=()=>{if($('tuning').hidden)generate('both');else selectPreset(range.value)};
   checks.forEach(box=>box.onchange=()=>{
-    if(!active().length){box.checked=true;toast('请至少保留一种字符');return}
-    generate();prepareSound();clickSound(1,.19);
+    if(!active().length){box.checked=true;$('char-warn').hidden=false;return}
+    $('char-warn').hidden=true;prepareSound();clickSound(1,.19);
   });
-  $('skip').onchange=()=>generate();
+  $('skip').onchange=()=>{prepareSound();clickSound(3,.15)};
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   if(window.ResizeObserver)new ResizeObserver(fit).observe($('readout'));
   window.addEventListener('resize',fit);
@@ -976,6 +1104,6 @@ body:not(.ready) .settings{width:75%;left:46%}
   welcome();
 })();
 </script>
-<script src="room.js?v=23"></script>
+<script src="room.js?v=38"></script>
 </body>
 </html>
