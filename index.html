@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; script-src 'self' 'sha256-DhDKxdNMvrpH2l0YaPvyrDHJy23bZhOZkbFyytLCRhQ=' 'wasm-unsafe-eval'; connect-src 'self' blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; script-src 'self' 'sha256-KN1yy2IM2uDCpm1fjMFDKEBaQlFi/N4fRPqHrh6hRc4=' 'wasm-unsafe-eval'; connect-src 'self' blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="format-detection" content="telephone=no,email=no,address=no">
   <meta name="referrer" content="no-referrer">
@@ -362,7 +362,7 @@ body:not(.ready) .settings{width:75%;left:46%}
      }
      step(q.turn+.078,q.turned,5,[1,2,0,3,1]);
      if(q.run)step(q.turned+.069,q.turned+q.run,fast?3:5,[0,3,1,2,0]);
-     accents.push({time:q.back,cat,type:'soft'});
+
    }
    if(mode<2)hit('none',mode===1?1.11:.785,0,'silent',0);
    beats.sort((a,b)=>a.time-b.time);
@@ -769,8 +769,7 @@ body:not(.ready) .settings{width:75%;left:46%}
         play(b,key,.635*pressure*accent,rate);
       }
     }
-    for(const b of show.accents||[])if(b.type==='soft')
-      play(b,'key3',.097,b.cat==='silver'?.625:.565);
+    // On the way back, only the cushion moves. No switch gets pressed.
   }
 
   function fit(){
