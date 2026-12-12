@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'sha256-ZJBenHt9Ub+oVE38r8zchIqJLOp7p/+X2PkCqtlY+Pk='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; script-src 'self' 'sha256-VGBmmfNW/+0uqgX+kR4InYP+txC+wTlShxgL3wTmmiU=' 'wasm-unsafe-eval'; connect-src 'self' blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="format-detection" content="telephone=no,email=no,address=no">
   <meta name="referrer" content="no-referrer">
@@ -14,10 +14,7 @@
   <meta property="og:image" content="https://liuqq666.github.io/pawkeys/cats.jpg">
   <link rel="icon" href="paw.svg">
   <link rel="apple-touch-icon" href="cats.jpg">
-  <link rel="preload" as="image" media="(min-aspect-ratio: 11/10)" href="desk.webp">
-  <link rel="preload" as="image" media="(max-aspect-ratio: 10999/10000)" href="phone.webp">
-  <style>
-*{box-sizing:border-box}
+  <style>*{box-sizing:border-box}
 :root{
   color-scheme:dark;--ink:#fcf6e8;--amber:#ffbe67;--muted:#c4bfb7;--mint:#75e7b6;
   --mono:ui-monospace,"SFMono-Regular","Menlo","Consolas","Liberation Mono",monospace;
@@ -34,20 +31,6 @@ button{border:0;background:none;padding:0;display:inline-flex;justify-content:ce
 button:disabled{cursor:default;opacity:.5}
 button:focus-visible,#password:focus-visible,.choices input:focus-visible+span,.rail:focus-within:has(:focus-visible){outline:2px solid #fdb04f;outline-offset:4px}
 svg{display:block;width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-#app{position:relative;width:100%;height:var(--vh);min-height:400px;overflow:hidden;user-select:none;-webkit-user-select:none;background:#603820}
-#stage{position:absolute;left:50%;top:49%;width:clamp(100vw,calc(var(--vh)*1.56),112vw);height:clamp(100%,56.28vw,112%);transform:translate(-50%,-49%);--unit:min(1vw,1.85vh)}
-.background,.hotspots{position:absolute;inset:0}
-.background{background:#52311b url(desk.webp) no-repeat 50% 50%/100% 100%}
-.actor{position:absolute;background-size:300% 300%;background-position:0 0;background-repeat:no-repeat;pointer-events:none;visibility:hidden;z-index:2;clip-path:inset(.55%);mask-image:var(--mask);-webkit-mask-image:var(--mask)}
-.blue{left:7.46%;top:34.41%;width:40.01%;height:56.11%;background-image:url(blueseq.webp);
-  --mask:radial-gradient(ellipse 31% 30% at 53% 56%,black 76%,transparent 98%),radial-gradient(ellipse 24% 18% at 58% 75%,black 68%,transparent 98%)}
-.silver{left:56.21%;top:25.47%;width:43.182%;height:65.37%;background-image:url(silverseq.webp);
-  --mask:radial-gradient(ellipse 47% 47% at 57% 54%,black 80%,transparent 99%),radial-gradient(ellipse 29% 19% at 27% 80%,black 72%,transparent 98%),radial-gradient(ellipse 14% 12% at 40% 25%,black 69%,transparent 97%),radial-gradient(ellipse 16% 22% at 22% 54%,black 64%,transparent 95%)}
-.hotspots button{position:absolute;border-radius:40%}
-#blue{top:55%;left:9%;width:24%;height:22%}
-#silver{top:39%;left:76%;width:20%;height:37%}
-#keys{top:76%;left:30%;width:45%;height:13%;border-radius:5%}
-.screen{position:absolute;z-index:1;left:22.52%;top:8.42%;width:54.5%;height:47.2%;color:var(--ink);font-size:clamp(14px,calc(var(--unit)*1.15),23px)}
 header,h1,nav,.result,.actions,.settings,.length,.rail,.choices,.meter,.choices span,.skip{display:flex;align-items:center}
 header{position:absolute;left:4.3%;width:92.1%;top:5.4%;height:10%;justify-content:space-between}
 h1{font-size:1.21em;font-weight:650;gap:.47em;letter-spacing:.08em}
@@ -115,27 +98,7 @@ nav svg{width:1.3em;height:1.3em}
  .choices label:hover span{color:var(--amber)}
 }
 .actions button:active,.press:active{transform:translateY(1.5px);filter:brightness(.91)}
-@media(min-aspect-ratio:11/10) and (max-aspect-ratio:14/10){
- #stage{width:130vw;height:max(100%,76vw)}
-}
-@media(min-aspect-ratio:11/10) and (max-width:1090px){
- .screen{font-size:clamp(12px,1.45vw,14px)}
- .settings{width:84%;gap:2.8%}
- .types{padding-left:2.8%;width:58%}
- .actions{height:14%}
- .actions button{min-height:30px;font-size:1em}
-}
 @media(max-aspect-ratio:10999/10000){
- #app{min-height:545px}
- #stage{width:max(100%,calc(var(--vh)*.449));height:clamp(100%,163vw,108%);top:20%;transform:translate(-50%,-20%)}
- .background{background-image:url(phone.webp)}
- .silver{left:43.04%;top:54.725%;width:56.96%;height:33.313%;background-image:url(psilverseq.webp);
-  --mask:radial-gradient(ellipse 63% 48% at 59% 53%,black 78%,transparent 96%),radial-gradient(ellipse 39% 23% at 44% 80%,black 70%,transparent 94%)}
- .blue{left:0;top:56.10%;width:56.429%;height:32.236%;background-image:url(pblueseq.webp);--mask:radial-gradient(ellipse 43% 37% at 46% 55%,black 72%,transparent 98%)}
- #blue{left:3%;top:65%;width:33%;height:15%}
- #silver{left:65%;top:60%;width:32%;height:20%}
- #keys{left:17%;top:80%;width:65%;height:7%}
- .screen{left:3.55%;top:6.65%;width:92.3%;height:51.2%;font-size:clamp(14px,min(3.9vw,2.05vh),21px)}
  header{left:5.7%;width:90%;top:5.4%}
  h1{font-size:1.18em}nav{gap:.2em}nav button{width:2.55em;height:2.6em}
  .result{top:17.5%;height:30%;width:91%}
@@ -154,41 +117,50 @@ nav svg{width:1.3em;height:1.3em}
  .thumb{width:1.15em;height:1.15em}
  .sheet{padding:22px}
 }
-@media(max-width:355px){.screen{font-size:13px}.actions{width:84%}}
-@media(min-aspect-ratio:11/10) and (max-height:475px){
- #app{min-height:325px}
- #stage{width:max(119%,700px);height:max(110%,367px);top:51%;transform:translate(-50%,-51%)}
- .screen{font-size:12px}
- header{top:4%;height:12%}
- .actions{top:54%;height:15%}.settings{top:77%}
- #strength{font-size:1em}
-}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 #password span{display:inline-block}
 #password .cursor{opacity:1!important;color:transparent!important;text-shadow:none!important}
-@media(min-aspect-ratio:11/10){
- .settings{width:77%;left:48.7%}
-}
-@media(max-aspect-ratio:10999/10000){
- .silver{--mask:radial-gradient(ellipse 57% 47% at 65% 55%,black 78%,transparent 96%),radial-gradient(ellipse 37% 23% at 44% 80%,black 70%,transparent 94%)}
- .blue{--mask:radial-gradient(ellipse 38% 34% at 47% 56%,black 73%,transparent 98%)}
-}
-@media(min-aspect-ratio:11/10) and (max-height:475px){
- #stage{width:max(100%,min(118%,715px));height:max(112%,356px)}
-}
-@media(min-aspect-ratio:19/10){
- #stage{height:min(56.28vw,115%);top:51%;transform:translate(-50%,-51%)}
-}
-@media(max-aspect-ratio:10999/10000) and (min-aspect-ratio:7/10){
- #stage{height:120%;top:26%;transform:translate(-50%,-26%)}
- .screen{top:7%;height:50%}
- header{top:4.5%}
-}
-@media(min-aspect-ratio:11/10){
- .silver{clip-path:polygon(1% 98%,1% 61%,var(--ear,33%) 51%,var(--ear,33%) var(--ey,13%),33% 12%,54% 5%,99% 5%,99% 99%)}
-}
-</style>
 
+body{overflow:hidden}
+#app{position:relative;width:100%;height:var(--vh);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;background:linear-gradient(110deg,#8c6241,#d09b69)}
+#stage{position:absolute;inset:0;perspective:none;isolation:isolate;cursor:grab}
+#stage:active{cursor:grabbing}
+#stage canvas{position:absolute;inset:0;z-index:2;pointer-events:none}
+.screen{position:absolute;top:0;left:0;transform-origin:0 0;color:var(--ink);background:radial-gradient(ellipse at 48% 42%,#1c2024,#111316 77%);cursor:auto}
+.ready .screen{width:800px;height:426.67px;font-size:19px;will-change:transform}
+.ready .screen .settings{width:75%;left:46.6%;font-size:.92em}
+#orbit,#state{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));right:1.65vw;display:flex;align-items:center;gap:10px;z-index:3}
+#orbit button,#state{padding:0 15px;height:41px;color:#fff9ed;background:#211910be;font-size:14px;font-weight:570;border-radius:25px;box-shadow:0 3px 14px #2c1a1920;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff55;gap:8px}
+#orbit button:hover{background:#211910ea}
+#orbit #reset{width:41px;padding:0}
+#orbit svg{width:19px;height:19px;stroke-width:1.7}
+#state{right:50%;transform:translateX(50%);white-space:nowrap;font-size:13px}
+body:not(.ready) #stage{background:url('cover.webp') center center / 100% 100% no-repeat}
+body:not(.ready) .screen{top:10%;left:24.8%;width:50.4%;height:46%;font-size:clamp(12px,1.12vw,20px)}
+body:not(.ready) .settings{width:75%;left:46%}
+@media(max-aspect-ratio:10999/10000){
+ .ready .screen{width:375px;font-size:16px}
+ .ready .screen .settings{left:50%;width:83%;font-size:1em}
+ .ready .screen .actions{width:79%;left:50.2%}
+ .ready .screen header{top:4.4%}
+ #orbit{bottom:calc(13px + env(safe-area-inset-bottom));right:14px}
+ #orbit button{height:37px;font-size:13px;padding:0 13px}
+ #orbit #reset{width:37px}
+ body:not(.ready) #stage{background-size:auto 57%;background-position:center bottom;background-color:#101213}
+ body:not(.ready) .screen{left:0;top:0;width:100%;height:55%;font-size:clamp(13px,4vw,18px)}
+ body:not(.ready) .settings{width:82%;left:50%}
+}
+@media(min-aspect-ratio:11/10) and (max-width:1050px){
+ .ready .screen{font-size:21px}
+ .ready .screen .settings{width:79%}
+ #orbit button{height:33px;font-size:12px;padding:0 10px}
+ #orbit #reset{width:33px}
+ #orbit{bottom:12px}
+}
+#stage canvas{width:100%;height:100%}
+.cat-view .screen{pointer-events:none}
+.cat-view .screen>*{opacity:.43;filter:blur(3px)}
+</style>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -210,14 +182,7 @@ nav svg{width:1.3em;height:1.3em}
 
 <main id="app">
  <div id="stage">
-  <div class="background" aria-hidden="true"></div>
-  <div class="actor blue" aria-hidden="true"></div><div class="actor silver" aria-hidden="true"></div>
-  <div class="hotspots">
-   <button id="blue" aria-label="让蓝猫敲密码"></button>
-   <button id="silver" aria-label="让银渐层敲密码"></button>
-   <button id="keys" aria-label="敲键盘生成密码"></button>
-  </div>
-  <section class="screen" aria-label="随机密码生成器">
+<section class="screen" aria-label="随机密码生成器">
     <header>
       <h1><svg viewBox="0 0 38 34" aria-hidden="true"><path d="M4 14 4.5 3q0-2 2.5-.8l8 6a28 28 0 0 1 8 0l8-6q2.5-1.2 2.5.8l.5 11c6 10-2 17.5-15 17.5S-2 24 4 14Z" stroke-width="2.6"/><path stroke-width="3.4" d="M11.7 17.5v2.3m14.6-2.3v2.3"/><path d="m16.9 22.8 2.1 1.8 2.1-1.8Z"/></svg>喵爪密码</h1>
       <nav aria-label="设置和帮助">
@@ -253,13 +218,19 @@ nav svg{width:1.3em;height:1.3em}
     <div id="toast" role="status" aria-live="polite"></div>
   </section>
  </div>
+  <div id="orbit" hidden>
+    <button title="近看小猫" id="near"><svg viewBox="0 0 24 24"><path d="M3 10 3.5 3 9 6.5q3-1 6 0L20.5 3l.5 7c4 7-2 11-9 11s-13-4-9-11Z"/><path d="M8 12v1m8-1v1m-5 3h2"/></svg><span>看猫</span></button>
+    <button title="切换视角" id="angle" aria-label="切换视角"><svg viewBox="0 0 24 24"><path d="m12 2 8.6 5v10L12 22l-8.6-5V7ZM3.4 7l8.6 5 8.6-5M12 12v10M8 4.6l8.4 5"/></svg><span>换个视角</span></button>
+    <button title="回到正面" id="reset" aria-label="回到正面" hidden><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.9 7M4 4v6h6"/></svg></button>
+  </div>
+  <div id="state" role="status">正在布置书桌…</div>
 </main>
 <div class="overlay" id="overlay" hidden>
   <section role="dialog" aria-modal="true" aria-labelledby="dialog-title" class="sheet">
     <button class="close" id="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
     <h2 id="dialog-title"></h2>
     <div id="guide" hidden>
-      <p>点「生成密码」，看看谁来抢键盘。也可以直接点猫，让它单独来敲。调整长度或字符类型，密码会立即更新。</p>
+      <p>拖动书桌周围可以转动视角。点「生成密码」，看看谁来抢键盘。也可以直接点猫，让它单独来敲。调整长度或字符类型，密码会立即更新。</p>
       <p>点眼睛可以隐藏密码。复制后，记得把它存进你的密码管理器。每个账号请用不同的密码。</p>
       <p>密码由浏览器用安全随机数在本机生成，网页不会保存或上传。复制后，系统剪贴板可能保留密码。</p>
       <label class="skip"><input type="checkbox" id="skip">避开易混字符 <code>0 O o 1 I l</code></label>
@@ -339,7 +310,6 @@ nav svg{width:1.3em;height:1.3em}
   const $ = id => document.getElementById(id);
   const qa = sel => Array.from(document.querySelectorAll(sel));
   const checks = qa('input[name="chars"]'), range = $('length'), value = $('password');
-  const cats = {blue:document.querySelector('.actor.blue'),silver:document.querySelector('.actor.silver')};
   const mobile = matchMedia('(max-aspect-ratio:10999/10000)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const assignIcon = (id,icon,label) => {
@@ -411,45 +381,28 @@ nav svg{width:1.3em;height:1.3em}
       children[i].classList.toggle('cursor',i===n && n<children.length);
     }
   }
-  function pose(id,n){
-    const el=cats[id];
-    if(el.dataset.f===String(n))return;
-    el.dataset.f=n;
-    if(id==='silver'&&n){
-      el.style.setProperty('--ear',[0,34,32,30,28,24,20,18,13,8][n]+'%');
-      el.style.setProperty('--ey',[0,14,18,21,22,22,25,29,33,37][n]+'%');
-    }
-    el.style.visibility=n===0?'hidden':'visible';
-    if(n)el.style.backgroundPosition=((n-1)%3*50)+'% '+(Math.floor((n-1)/3)*50)+'%';
-  }
   function stop(){
     cancelAnimationFrame(frameId);
-    pose('silver',0);pose('blue',0);
-    if(typing)showCount(secret.length);
+    if (typing)showCount(secret.length);
     typing=false;
+    window.dispatchEvent(new Event('pawstop'));
   }
-  // Individual exposure timings keep the anticipation, weight shift, and release distinct.
-  const silver=[[0,1],[82,2],[159,3],[214,4],[270,5],[320,6],[393,7],[470,8],[534,9],[633,8],[700,7],[752,6],[804,5],[865,6],[918,7],[962,8],[1035,9],[1155,8],[1220,7],[1270,6],[1325,5],[1395,4],[1480,3],[1555,2],[1650,1],[1730,0]];
-  const blue=[[0,1],[85,2],[197,3],[277,4],[364,5],[506,6],[589,7],[647,8],[710,9],[798,8],[866,7],[926,8],[998,9],[1129,8],[1217,7],[1292,6],[1380,5],[1514,4],[1613,3],[1735,2],[1860,1],[1910,0]];
   function play(who){
     prepareSound();
-    if(reduced.matches){clickSound();return}
+    if(reduced.matches || !document.body.classList.contains('ready')){clickSound();return}
     typing=true;showCount(0);
-    const first=performance.now(),solo=who!=='both',delay=solo?0:245;
-    const taps=who==='blue'?[646,694,751,796,932,988,1040,1110]:
-      (solo?[319,378,441,502,603,858,939,1005,1080]:[319,374,431,500,570,621,858,914,962,1008,1054,1158,1220,1284,1354]);
-    let i=0,bi=0,si=0;
+    const start=performance.now();
+    const silver=[25,34,40,47,55],blue=[32,41,47,54,62];
+    const taps=[...new Set(who==='blue'?blue:who==='silver'?silver:silver.concat(blue))].sort((a,b)=>a-b);
+    window.dispatchEvent(new CustomEvent('pawstart',{detail:{who,start}}));
+    let i=0;
     function step(now){
-      const t=now-first;
-      if(who!=='blue')while(si<silver.length&&silver[si][0]<=t)pose('silver',silver[si++][1]);
-      if(who!=='silver')while(bi<blue.length&&blue[bi][0]+delay<=t)pose('blue',blue[bi++][1]);
-      if(i<taps.length&&taps[i]<=t){
-        do{i++}while(i<taps.length&&taps[i]<=t);
-        clickSound(i,.29+.07*(i%3));
-        showCount(Math.ceil(secret.length*i/taps.length));
+      const frame=1+(now-start)*.03;
+      if(i<taps.length && frame>=taps[i]){
+        do{i++}while(i<taps.length&&taps[i]<=frame);
+        clickSound(i,.33+.05*(i%3));showCount(Math.ceil(secret.length*i/taps.length));
       }
-      if(t<1950+delay)frameId=requestAnimationFrame(step);
-      else stop();
+      if(frame<85)frameId=requestAnimationFrame(step);else stop();
     }
     frameId=requestAnimationFrame(step);
   }
@@ -562,7 +515,8 @@ nav svg{width:1.3em;height:1.3em}
       }
     }else if(e.key==='Enter'&&e.target===document.body&&!e.repeat)generate('both');
   });
-  for(const id of ['generate','keys','silver','blue'])$(id).onclick=()=>generate(id==='blue'||id==='silver'?id:'both');
+  $('generate').onclick=()=>generate('both');
+  window.addEventListener('pawhit',e=>generate(e.detail));
   range.oninput=()=>generate();
   range.onchange=()=>{if(+$('count').textContent!==+range.value)generate()};
   checks.forEach(box=>box.onchange=()=>{
@@ -581,5 +535,6 @@ nav svg{width:1.3em;height:1.3em}
   generate();
 })();
 </script>
+<script src="room.js"></script>
 </body>
 </html>
