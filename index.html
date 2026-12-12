@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no,email=no,address=no">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#231e19">
+  <title>喵爪密码 · 让两只猫帮你敲密码</title>
+  <meta name="description" content="趁你坐在电脑前，蓝猫和银渐层偷偷伸出了爪子。选好长度和字符，让两只猫帮你敲出一串随机密码。只在本机生成。">
+  <meta property="og:title" content="喵爪密码 · 让两只猫帮你敲密码">
+  <meta property="og:description" content="键盘被猫占了，刚好帮你敲个密码。">
+  <meta property="og:image" content="https://liuqq666.github.io/pawkeys/cats.jpg">
+  <link rel="icon" href="paw.svg">
+  <link rel="apple-touch-icon" href="cats.jpg">
+  <link rel="preload" as="image" media="(min-aspect-ratio: 11/10)" href="desk.webp">
+  <link rel="preload" as="image" media="(max-aspect-ratio: 10999/10000)" href="phone.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="password.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3zM16.5 9.5l5 5m0-5-5 5"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><path stroke-width="2.8" d="M7 8c.1-6.5 10-6.4 10-.5 0 4.3-5 3.5-5 7M12 19.5v.1"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1.8 12Q12-3.3 22.2 12 12 27.3 1.8 12z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+    <symbol id="i-hidden" viewBox="0 0 24 24"><path d="M2.6 2.6l18.8 18.8M5.4 7C4 8 2.8 9.9 1.6 12q6.6 10.3 15 6M9.4 5.2q7.3-2 13 6.8-1 2.3-3.2 4M9.8 9.8a3.2 3.2 0 0 0 4.4 4.4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12.5" height="13.6" rx="2.7"/><path d="M15.8 4.9v-.1a2.4 2.4 0 0 0-2.4-2.4H6a2.6 2.6 0 0 0-2.6 2.7v8a2.6 2.6 0 0 0 2.2 2.7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path stroke-width="3.3" d="M4.4 12.8l5.1 5L20 6.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14m-14 0L19 5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5Q8 5 3.8 5.5V12c0 4 3.6 7.8 8.2 9.6 4.6-1.8 8.2-5.6 8.2-9.6V5.5Q16 5 12 2.5Z"/><path d="m8.3 11.7 2.5 2.5 5-5"/></symbol>
+    <symbol id="i-paw" viewBox="0 0 32 32"><g fill="currentColor" stroke="none">
+      <ellipse cx="5" cy="12.4" rx="3.4" ry="4.7" transform="rotate(-27 5 12)"/><ellipse cx="12" cy="6.5" rx="3.5" ry="4.8" transform="rotate(-10 12 7)"/><ellipse cx="20.7" cy="6.5" rx="3.5" ry="4.8" transform="rotate(10 21 7)"/><ellipse cx="27.2" cy="13" rx="3.3" ry="4.6" transform="rotate(26 27 13)"/>
+      <path d="M16 13c5.3 0 7.2 4.6 10 8.4 3.5 5-1 10-6.1 8-2.2-.9-5.5-.9-7.8 0-5.1 2-9.5-3-6-8C9 17.6 10.6 13 16 13Z"/></g></symbol>
+  </defs>
+</svg>
+
+<main id="app">
+ <div id="stage">
+  <div class="background" aria-hidden="true"></div>
+  <div class="actor blue" aria-hidden="true"></div><div class="actor silver" aria-hidden="true"></div>
+  <div class="hotspots">
+   <button id="blue" aria-label="让蓝猫敲密码"></button>
+   <button id="silver" aria-label="让银渐层敲密码"></button>
+   <button id="keys" aria-label="敲键盘生成密码"></button>
+  </div>
+  <section class="screen" aria-label="随机密码生成器">
+    <header>
+      <h1><svg viewBox="0 0 38 34" aria-hidden="true"><path d="M4 14 4.5 3q0-2 2.5-.8l8 6a28 28 0 0 1 8 0l8-6q2.5-1.2 2.5.8l.5 11c6 10-2 17.5-15 17.5S-2 24 4 14Z" stroke-width="2.6"/><path stroke-width="3.4" d="M11.7 17.5v2.3m14.6-2.3v2.3"/><path d="m16.9 22.8 2.1 1.8 2.1-1.8Z"/></svg>喵爪密码</h1>
+      <nav aria-label="设置和帮助">
+        <button id="sound" aria-label="关闭音效" title="关闭音效" aria-pressed="true"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+        <button id="help" aria-label="使用说明" title="使用说明"><svg aria-hidden="true"><use href="#i-help"/></svg></button>
+      </nav>
+    </header>
+    <div class="result">
+      <div class="readout" id="readout"><div id="password" dir="ltr" translate="no" class="notranslate" tabindex="0" aria-label="随机密码"></div></div>
+      <button id="strength" title="查看密码强度"><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="rating"></span></button>
+    </div>
+    <div class="actions">
+      <button id="reveal" aria-label="隐藏密码" title="隐藏密码"><svg aria-hidden="true"><use href="#i-eye"/></svg></button>
+      <button id="copy"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button>
+      <button class="primary" id="generate"><svg aria-hidden="true"><use href="#i-paw"/></svg><span>生成密码</span></button>
+    </div>
+    <div class="settings">
+      <div class="length">
+        <label for="length">长度</label>
+        <div class="rail">
+          <div class="track"><b></b></div><span class="thumb"></span>
+          <input aria-label="密码长度" id="length" type="range" min="8" max="64" step="1" value="16">
+        </div>
+        <output id="count" for="length">16</output>
+      </div>
+      <div class="types" role="group" aria-label="字符类型"><div class="choices">
+            <label title="大写字母"><input type="checkbox" name="chars" value="upper" checked aria-label="大写字母"><span><svg><use href="#i-check"/></svg>A-Z</span></label>
+            <label title="小写字母"><input type="checkbox" name="chars" value="lower" checked aria-label="小写字母"><span><svg><use href="#i-check"/></svg>a-z</span></label>
+            <label title="数字"><input type="checkbox" name="chars" value="number" checked aria-label="数字"><span><svg><use href="#i-check"/></svg>0-9</span></label>
+            <label title="符号"><input type="checkbox" name="chars" value="symbol" checked aria-label="符号"><span><svg><use href="#i-check"/></svg>!@#</span></label>
+          </div></div>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </section>
+ </div>
+</main>
+<div class="overlay" id="overlay" hidden>
+  <section role="dialog" aria-modal="true" aria-labelledby="dialog-title" class="sheet">
+    <button class="close" id="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+    <h2 id="dialog-title"></h2>
+    <div id="guide" hidden>
+      <p>点「生成密码」，看看谁来抢键盘。也可以直接点猫，让它单独来敲。调整长度或字符类型，密码会立即更新。</p>
+      <p>点眼睛可以隐藏密码。复制后，记得把它存进你的密码管理器。每个账号请用不同的密码。</p>
+      <p>密码由浏览器用安全随机数在本机生成，网页不会保存或上传。复制后，系统剪贴板可能保留密码。</p>
+      <label class="skip"><input type="checkbox" id="skip">避开易混字符 <code>0 O o 1 I l</code></label>
+    </div>
+    <div id="details" hidden>
+      <p id="estimation"></p><p>长度越长、可选字符越多，通常就越难猜。每种选中的字符都至少出现一次。</p>
+      <p>这里的强度只估算随机密码的猜测难度，不能判断密码是否泄露或被重复使用。</p>
+      <button class="press primary" id="strong">生成 20 位混合密码</button>
+    </div>
+    <div id="manual" hidden>
+      <p>当前浏览器限制了自动复制。请长按下方密码，选择「全选」再复制。</p>
+      <textarea autocorrect="off" autocomplete="off" spellcheck="false" id="manual-value" readonly aria-label="长按复制密码"></textarea>
+    </div>
+  </section>
+</div>
+<noscript>请启用 JavaScript 以便在本机生成随机密码。</noscript>
+</body>
+</html>
