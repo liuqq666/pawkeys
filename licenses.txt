@@ -41,3 +41,22 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+# 喵爪密码 · 键盘录音
+
+下列 8 条声音的原作者均在 Freesound 以 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 发布录音。每个文件对应一次单独的实体键盘按键，已包含回弹。表中的链接指向录音原页。
+
+| 文件 | 采录者 | 原始录音 |
+| --- | --- | --- |
+| key1.wav | StavSounds | [Keyboard_Tactile_12](https://freesound.org/people/StavSounds/sounds/766628/) |
+| key2.wav | StavSounds | [Keyboard_Tactile_14](https://freesound.org/people/StavSounds/sounds/766630/) |
+| key3.wav | StavSounds | [Keyboard_Tactile_15](https://freesound.org/people/StavSounds/sounds/766631/) |
+| key4.wav | StavSounds | [Keyboard_Tactile_2](https://freesound.org/people/StavSounds/sounds/766632/) |
+| key5.wav | StavSounds | [Keyboard_Tactile_3](https://freesound.org/people/StavSounds/sounds/766633/) |
+| key6.wav | StavSounds | [Keyboard_Tactile_6](https://freesound.org/people/StavSounds/sounds/766637/) |
+| space.wav | UberBosser | [spacebarKey.wav](https://freesound.org/people/UberBosser/sounds/421582/) |
+| enter.wav | alpinemesh | [Enter Key Press Mechanical Keyboard](https://freesound.org/people/alpinemesh/sounds/627647/) |
+
+普通键和回车键来自 [Clatterbox 的 Tactile 素材包](https://github.com/zordhalo/clatterbox/blob/0b6049a7a1ce267c84f9c49d18b3ae2292914ea1/src-tauri/resources/packs/tactile/CREDITS.md) 收录的 Freesound 高质量预览。空格键取自 Freesound 的同规格预览。
+
+为配合按键时机，剪去前后空白，缩短按下到松开的间隔，给衔接处做交叉淡化，并削减低频杂音、平衡各次敲击的音量。网页使用 24 kHz、单声道、16 位 PCM WAV。
